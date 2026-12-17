@@ -36,37 +36,37 @@ The application provides a dashboard with application statistics and charts, alo
 - MongoDB
 - Mongoose
 
-### Development Tools
+### Testing and Development
+- Jest
+- Supertest
+- MongoDB Memory Server
 - Visual Studio Code
 - Git and GitHub
-- CodeZero VS Code Extension
+- Code0 VS Code Extension
 
 ## Project Structure
 
 ```text
 InternTrack/
 ├── client/
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── package.json
-│   └── vite.config.js
-│
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       ├── services/
+│       ├── App.jsx
+│       ├── index.css
+│       └── main.jsx
 ├── server/
 │   ├── config/
 │   ├── controllers/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js
-│
+│   ├── tests/
+│   ├── app.js
+│   ├── jest.config.js
+│   ├── server.js
+│   └── package.json
 ├── .gitignore
 └── README.md
 ```
@@ -74,45 +74,32 @@ InternTrack/
 ## Installation and Setup
 
 ### Prerequisites
-
-Make sure you have installed:
-
-- Node.js
-- npm
-- MongoDB Atlas account or a local MongoDB instance
+- Node.js and npm
+- MongoDB Atlas account or local MongoDB instance
 - Git
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/varsha3226/InternTrack.git
-```
-
-Move into the project directory:
-
-```bash
 cd InternTrack
 ```
 
 ### 2. Set Up the Backend
-
-Open a terminal:
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the `server` folder.
-
-Add the following environment variables:
+Create a `.env` file inside the `server` directory:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ```
 
-Replace the MongoDB value with your own connection string. Never upload your actual `.env` file to GitHub.
+Replace the placeholder with your MongoDB connection string. Never commit your actual `.env` file.
 
 Start the backend:
 
@@ -120,30 +107,21 @@ Start the backend:
 npm run dev
 ```
 
-The backend will run at:
-
-`http://localhost:5000`
+The backend runs at `http://localhost:5000`.
 
 ### 3. Set Up the Frontend
 
-Open another terminal:
+Open a second terminal:
 
 ```bash
 cd client
 npm install
-```
-
-Start the frontend:
-
-```bash
 npm run dev
 ```
 
-Open the application in your browser:
+Open `http://localhost:5173` in your browser.
 
-`http://localhost:5173`
-
-Keep both frontend and backend servers running while using the application.
+Keep both servers running while using the application.
 
 ## API Endpoints
 
@@ -160,8 +138,6 @@ Base URL: `http://localhost:5000/api/applications`
 
 ## Application Statuses
 
-InternTrack supports four application statuses:
-
 - Applied
 - Interview
 - Selected
@@ -169,36 +145,66 @@ InternTrack supports four application statuses:
 
 ## Validation and Error Handling
 
-The application includes validation on both the frontend and backend.
-
 - Company name and position are required.
 - Application date is required and cannot be in the future.
 - Interview date cannot be earlier than the application date.
 - Optional job links must be valid HTTP or HTTPS URLs.
 - Invalid application IDs are handled.
-- Missing routes return a 404 response.
+- Unknown routes return a 404 response.
 - Database validation errors are handled by the backend.
 
-## Database
+## Testing
 
-InternTrack uses MongoDB with Mongoose for data storage and schema validation.
+The backend uses Jest and Supertest for automated API testing, with MongoDB Memory Server providing a temporary database for tests.
 
-Application records include:
+Run the tests from the `server` directory:
 
-- Company name
-- Position
-- Job description
-- Application date
-- Job link
-- Application status
-- Interview date
-- Additional notes
+```bash
+npm test
+```
+
+**Latest test result:** 37 tests passed, 0 failed.
+
+The test suite covers application CRUD operations, validation, error handling, routing, and dashboard statistics.
 
 ## Screenshots
 
-Screenshots of the application will be added here.
+Add screenshots of the following application screens:
 
-<!-- Add dashboard and applications page screenshots after creating them. -->
+1. Dashboard with statistics and charts.
+2. Applications list.
+3. Add/Edit application form.
+4. Application search and filtering.
+
+## Code0 AI Development Experience
+
+Code0, the VS Code extension, was used during development to support project understanding, backend analysis, and testing.
+
+Document the actual activities performed:
+
+### Activity 1: Project Structure Review
+- **Task:** Asked Code0 to review the InternTrack project structure and suggest an improvement.
+- **How Code0 helped:** Identified areas for improvement, including the need for automated testing.
+- **Independent verification:** Reviewed the existing folders and files and considered the suggested testing improvements.
+- **Outcome:** Identified automated testing as an important next development step.
+
+### Activity 2: Backend Architecture Review
+- **Task:** Asked Code0 to explain how the Express routes, controllers, and MongoDB model work together.
+- **How Code0 helped:** Explained the backend request flow and identified important API behaviours to test.
+- **Independent verification:** Reviewed the route definitions, controller functions, and Mongoose model.
+- **Outcome:** Improved understanding of the backend architecture and API responsibilities.
+
+### Activity 3: Testing Strategy
+- **Task:** Asked Code0 to propose a Jest and Supertest testing setup.
+- **How Code0 helped:** Suggested a testing structure using MongoDB Memory Server to avoid affecting the actual database.
+- **Independent verification:** Reviewed the proposed test setup and checked that tests used a temporary local database.
+- **Outcome:** Established an isolated backend testing environment.
+
+### Activity 4: Automated Test Implementation
+- **Task:** Used Code0 to help draft the backend testing implementation.
+- **How Code0 helped:** Assisted with the testing structure and test cases for application endpoints.
+- **Independent verification:** Reviewed the implementation, ran the test suite, investigated failures, and corrected the backend error handling and validation behaviour.
+- **Outcome:** Achieved 37 passing backend tests.
 
 ## Future Improvements
 
@@ -209,8 +215,8 @@ Screenshots of the application will be added here.
 
 ## Author
 
-**Developed as a MERN Stack Software Developer Internship Practical Assessment.**
+Developed as a MERN Stack Software Developer Internship Practical Assessment.
 
 ---
 
-**Note:** This project is intended for learning and internship application tracking purposes.
+This project was developed for learning and internship application tracking purposes.
