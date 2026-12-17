@@ -169,12 +169,17 @@ The test suite covers application CRUD operations, validation, error handling, r
 
 ## Screenshots
 
-Add screenshots of the following application screens:
+### Dashboard
+![InternTrack Dashboard](./screenshots/dashboard.png)
 
-1. Dashboard with statistics and charts.
-2. Applications list.
-3. Add/Edit application form.
-4. Application search and filtering.
+### Applications List
+![Applications List](./screenshots/applications.png)
+
+### Add/Edit Application Form
+![Application Form](./screenshots/application-form.png)
+
+### Search and Filtering
+![Search and Filter](./screenshots/search-filter.png)
 
 ## Code0 AI Development Experience
 
