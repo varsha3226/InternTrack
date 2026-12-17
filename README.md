@@ -1,3 +1,4 @@
+
 # InternTrack – Internship Application Management System
 
 InternTrack is a MERN stack web application designed to help students organize, manage, and track their internship applications in one place.
@@ -184,8 +185,6 @@ The test suite covers application CRUD operations, validation, error handling, r
 ## Code0 AI Development Experience
 
 Code0, the VS Code extension, was used during development to support project understanding, backend analysis, and testing.
-
-Document the actual activities performed:
 
 ### Activity 1: Project Structure Review
 - **Task:** Asked Code0 to review the InternTrack project structure and suggest an improvement.
